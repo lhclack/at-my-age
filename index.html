@@ -48,7 +48,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .posters img,.posters i{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--line);margin-bottom:8px}
 .posters a:hover{color:var(--gold)}.posters small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
 .big{margin:24px 0;font:500 clamp(22px,3.4vw,30px)/1.25 var(--serif);max-width:24em}
-.row{display:grid;grid-template-columns:48px minmax(0,250px) minmax(0,1fr) 54px;gap:0 14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px minmax(0,250px) minmax(0,1fr) 74px;gap:0 14px;border-top:1px solid var(--line)}
 .row .pic{align-self:center;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--line)}
 .row .pos{height:60px;width:40px;border-radius:3px;margin:5px 0}
 .who{padding:11px 0;align-self:center}
@@ -58,16 +58,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .tr::before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--line)}
 .tr i{position:absolute;top:0;bottom:0;background:#e3b04b2e}
 .tr b{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:var(--c)}
-.num{align-self:center;text-align:right;font:650 23px var(--serif);color:var(--c)}
+.tr u{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--c);border-radius:3px;min-width:3px}
+.ss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px}.ss a{min-width:44px;height:44px;padding:0 8px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:22px;color:var(--ink);text-decoration:none}.ss a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1b1206;font-weight:600}
+.sec{margin-top:28px}.sec+.posters{margin-top:14px}
+.num{white-space:nowrap;align-self:center;text-align:right;font:650 21px var(--serif);color:var(--c)}
 .old{--c:var(--ox)}.same{--c:var(--gold)}.yng{--c:var(--abs)}
 .axis{border:0;font-size:13px;color:var(--soft)}.axis .tr{height:26px;grid-column:3}.axis .tr::before{display:none}
 .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .key{display:flex;gap:4px 20px;flex-wrap:wrap;margin:20px 0 4px;font-size:14px}.key b{color:var(--c)}
 .fix{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fix input{width:120px}.btn{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--edge);background:none}
-.wide{grid-template-columns:48px minmax(0,1fr) 54px}
+.wide{grid-template-columns:48px minmax(0,1fr) 74px}
 footer{border-top:1px solid var(--line)}footer p{max-width:68ch;margin:0 0 12px}
-@media(max-width:600px){.row{grid-template-columns:48px minmax(0,1fr) 46px}.row .tr{grid-column:1/-1;grid-row:2;height:24px}.axis .tr{grid-row:1}.hero{gap:16px}}
+@media(max-width:600px){.row{grid-template-columns:48px minmax(0,1fr) 70px}.row .tr{grid-column:1/-1;grid-row:2;height:24px}.axis .tr{grid-row:1}.hero{gap:16px}}
 </style>
 </head>
 <body>
@@ -78,10 +81,10 @@ footer{border-top:1px solid var(--line)}footer p{max-width:68ch;margin:0 0 12px}
     <div class="seg" id="range" role="group" aria-label="Give or take, in years"><span>Give or take</span><button data-r="0">0</button><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button></div>
     <details><summary>Use my birthday</summary><label for="dob" class="soft">Saved only in this browser </label><input class="box" type="date" id="dob"></details>
   </div>
-  <div class="find"><input class="box" id="q" type="search" autocomplete="off" placeholder="Find any movie or actor" aria-label="Find any movie or actor"><div id="hits"></div></div>
+  <div class="find"><input class="box" id="q" type="search" autocomplete="off" placeholder="Find any movie, show or actor" aria-label="Find any movie, show or actor"><div id="hits"></div></div>
 </div></header>
 <main class="band"><div class="in" id="view"></div></main>
-<footer class="band"><div class="in soft"><p>A ~ means the age is a guess that filming happened a year before release. TV isn't included.</p><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" height="14"></a></div></footer>
+<footer class="band"><div class="in soft"><p>A ~ means the age is a guess that filming happened a year before release. TV roles count from three episodes up, and how long someone stayed on a show is an estimate.</p><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" height="14"></a></div></footer>
 
 <script type="module">
 // Filming starts I know: "title|release year". Add more here.
@@ -92,52 +95,60 @@ let S={age:40,r:1,dob:'',film:{}},view=null,all=false,turn=0;
 try{Object.assign(S,JSON.parse(localStorage.getItem('at-my-age')||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('at-my-age',JSON.stringify(S))}catch{}};
 
+// A movie gives one age; a TV role gives a span, a (joined) to z (last season)
 // Ages are always worked out, never stored
 const between=(d,y,m,day)=>{const[a,b,c]=d.split('-').map(Number);return y-a-(m<b||m===b&&day<c?1:0)};
 const today=()=>{const t=new Date;return[t.getFullYear(),t.getMonth()+1,t.getDate()]};
 const myAge=()=>S.dob?between(S.dob,...today()):S.age;
-const shot=f=>{const[y,m]=f.d.split('-'),d=S.film[f.id]||KNOWN[f.t+'|'+y];return d?{d,sure:1,mine:!!S.film[f.id]}:{d:(y-1)+'-'+m,sure:0}};
-const ageIn=(p,f)=>{const s=shot(f),[y,m]=s.d.split('-').map(Number);return{f,a:between(p.b,y,m,15),sure:s.sure}};
-const work=p=>p.b?p.films.map(f=>ageIn(p,f)).filter(x=>x.a>=0&&(!p.x||f0(p,x))):[];
-const f0=(p,x)=>x.a<=between(p.b,...p.x.split('-').map(Number)); // drops films made after someone died
-const at=(p,A)=>work(p).filter(x=>Math.abs(x.a-A)<=S.r).sort((x,y)=>Math.abs(x.a-A)-Math.abs(y.a-A)||y.f.v-x.f.v);
+const yearBack=d=>{const[y,m]=d.split('-');return(y-1)+'-'+m};
+const shot=f=>{if(f.k==='t')return{d:yearBack(f.d),sure:0};const[y]=f.d.split('-'),d=S.film[f.id]||KNOWN[f.t+'|'+y];return d?{d,sure:1,mine:!!S.film[f.id]}:{d:yearBack(f.d),sure:0}};
+const ageOn=(p,d)=>between(p.b,...d.split('-').map(Number).slice(0,2),15);
+const died=p=>p.x?between(p.b,...p.x.split('-').map(Number)):999;
+const ageIn=(p,f)=>{const s=shot(f),a=ageOn(p,s.d);return{f,a,z:Math.max(a,Math.min(died(p),f.e?ageOn(p,yearBack(f.e)):a)),sure:s.sure}};
+const gap=(x,A)=>A<x.a?x.a-A:A>x.z?A-x.z:0;
+const work=p=>p.b?p.films.map(f=>ageIn(p,f)).filter(x=>x.a>=0&&x.a<=died(p)):[]; // drops anything made after someone died
+const at=(p,A)=>work(p).filter(x=>gap(x,A)<=S.r).sort((x,y)=>gap(x,A)-gap(y,A)||y.f.v-x.f.v);
 
-const mon=d=>{const[y,m]=d.split('-');return MO[m-1]+' '+y},ap=x=>(x.sure?'':'~')+x.a,yr=f=>f.d.slice(0,4);
-const cls=(a,A)=>Math.abs(a-A)<=S.r?'same':a>A?'old':'yng';
+const day=d=>+d.slice(8)+' '+mon(d);
+const mon=d=>{const[y,m]=d.split('-');return MO[m-1]+' '+y},ap=x=>(x.sure?'':'~')+x.a+(x.z>x.a?'–'+x.z:''),yr=f=>f.d.slice(0,4),yrs=f=>f.k==='t'?'TV '+yr(f)+(f.e&&f.e.slice(0,4)>yr(f)?'–'+f.e.slice(0,4):''):yr(f);
+const cls=(x,A)=>gap(x,A)<=S.r?'same':x.a>A?'old':'yng';
+const to=f=>f.k==='t'?`#t-${f.id}${f.s?'-s'+f.s:''}`:`#m-${f.id}`;
 const img=(p,c='',w=185)=>p?`<img class="${c}" src="https://image.tmdb.org/t/p/w${w}${esc(p)}" alt="" loading="lazy">`:`<i class="${c}"></i>`;
-const mv=f=>`<a href="#m-${f.id}">${esc(f.t)}</a>`;
+const mv=f=>`<a href="${to(f)}">${esc(f.t)}</a>`;
 const LO=5,HI=95,pc=a=>Math.max(0,Math.min(100,(a-LO)/(HI-LO)*100));
-const track=(a,A)=>{const l=pc(A-S.r-.5);return`<div class="tr" aria-hidden="true"><i style="left:${l}%;width:${pc(A+S.r+.5)-l}%"></i><b style="left:${pc(a)}%"></b></div>`};
+const track=(x,A)=>{const l=pc(A-S.r-.5);return`<div class="tr" aria-hidden="true"><i style="left:${l}%;width:${pc(A+S.r+.5)-l}%"></i><b style="left:${pc(x.a)}%"></b>${x.z>x.a?`<u style="left:${pc(x.a)}%;width:${pc(x.z)-pc(x.a)}%"></u>`:''}</div>`};
 const axis=A=>`<div class="row axis" aria-hidden="true"><div class="tr">${[20,40,60,80].filter(x=>Math.abs(x-A)>9).map(x=>`<span style="left:${pc(x)}%">${x}</span>`).join('')}<span style="left:${pc(A)}%;color:var(--gold);font-weight:600">you, ${A}</span></div></div>`;
-const links=(o,k)=>{const q=encodeURIComponent(o.t||o.n),L=[['TMDB',`https://www.themoviedb.org/${k==='m'?'movie':'person'}/${o.id}`],['IMDb',o.imdb?`https://www.imdb.com/${k==='m'?'title':'name'}/${encodeURIComponent(o.imdb)}/`:'https://www.imdb.com/find/?q='+q],['Wikipedia',o.wd?'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/'+encodeURIComponent(o.wd):'https://en.wikipedia.org/w/index.php?search='+q]];
+const links=(o,k)=>{const q=encodeURIComponent(o.t||o.n),L=[['TMDB',`https://www.themoviedb.org/${{m:'movie',t:'tv',p:'person'}[k]}/${o.id}`],['IMDb',o.imdb?`https://www.imdb.com/${k==='p'?'name':'title'}/${encodeURIComponent(o.imdb)}/`:'https://www.imdb.com/find/?q='+q],['Wikipedia',o.wd?'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/'+encodeURIComponent(o.wd):'https://en.wikipedia.org/w/index.php?search='+q]];
  return`<nav class="links" aria-label="Look it up">${L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</nav>`};
-const posters=(l,note)=>`<div class="posters">${l.map(f=>`<a href="#m-${f.id}">${img(f.img,'',342)}${esc(f.t)}<small>${note?note(f):yr(f)}</small></a>`).join('')}</div>`;
+const posters=(l,note)=>`<div class="posters">${l.map(f=>`<a href="${to(f)}">${img(f.img,'',342)}${esc(f.t)}<small>${note?note(f):yr(f)}</small></a>`).join('')}</div>`;
 
 const pages={
- home:d=>`<h1>What are you watching?</h1><p class="sub">Popular this week. Pick one, or search for anything.</p>${posters(d)}`,
+ home:d=>`<h1>What are you watching?</h1><p class="sub">Popular this week. Pick one, or search for anything.</p><h2 class="sec">Movies</h2>${posters(d.m)}<h2 class="sec">TV shows</h2>${posters(d.t)}`,
+ tv:(t,A)=>pages.movie(t,A),
  movie(m,A){
+  const tv=m.k==='t';
   const s=shot(m),c=m.cast.filter(p=>p.b).map(p=>({p,...ageIn(p,m)})).sort((x,y)=>y.a-x.a),no=m.cast.filter(p=>!p.b);
-  return`<div class="hero"><div>${img(m.img,'',342)}</div><div><h1>${esc(m.t)}</h1><p class="sub">Released ${mon(m.d)}. ${s.mine?'Filming '+mon(s.d)+', set by you':s.sure?'Filming began around '+mon(s.d):'Filming guessed as '+mon(s.d)}.</p>${links(m,'m')}</div></div>
+  return`<div class="hero"><div>${img(m.img,'',342)}</div><div><h1>${esc(m.t)}</h1><p class="sub">${tv?`${m.s?'Season '+m.s+' started':'Started'}`:'Released'} ${mon(m.d)}. ${s.mine?'Filming '+mon(s.d)+', set by you':s.sure?'Filming began around '+mon(s.d):'Filming guessed as '+mon(s.d)}.</p>${links(m,tv?'t':'m')}</div></div>${tv&&m.seasons.length>1?`<nav class="ss" aria-label="Season"><span>Season</span>${m.seasons.map(x=>`<a href="#t-${m.id}-s${x.n}"${x.n===m.s?' aria-current="page"':''}>${x.n}</a>`).join('')}</nav>`:''}
   <p class="key"><b class="old">Older than you</b><b class="same">About your age</b><b class="yng">Younger</b></p>${axis(A)}
-  ${c.map(x=>{const k=cls(x.a,A),h=k==='old'?at(x.p,A).slice(0,2):[];return`<div class="row ${k}">${img(x.p.img,'pic')}<div class="who"><a class="n" href="#p-${x.p.id}">${esc(x.p.n)}</a>${k==='old'?`<p>At ${A}: ${h.length?h.map(z=>mv(z.f)).join(', '):'no movies'}</p>`:`<p>${esc(x.p.as)}</p>`}</div>${track(x.a,A)}<div class="num">${ap(x)}</div></div>`}).join('')}
+  ${c.map(x=>{const k=cls(x,A),h=k==='old'?at(x.p,A).slice(0,2):[];return`<div class="row ${k}">${img(x.p.img,'pic')}<div class="who"><a class="n" href="#p-${x.p.id}">${esc(x.p.n)}</a>${k==='old'?`<p>At ${A}: ${h.length?h.map(z=>mv(z.f)).join(', '):'nothing listed'}</p>`:`<p>${esc(x.p.as)}</p>`}</div>${track(x,A)}<div class="num">${ap(x)}</div></div>`}).join('')}
   ${no.length?`<p class="soft">No birthday on TMDB: ${no.map(p=>`<a href="#p-${p.id}">${esc(p.n)}</a>`).join(', ')}</p>`:''}
-  <details><summary>Know when it was really filmed?</summary><form class="fix" id="fix"><label for="fd">Year and month</label><input class="box" id="fd" placeholder="1998-03" value="${esc(S.film[m.id])}"><button class="btn">Use this date</button>${s.mine?'<button class="btn" type="button" id="undo">Undo mine</button>':''}<span id="err" class="soft" role="status"></span></form></details>`},
+  ${tv?'':`<details><summary>Know when it was really filmed?</summary><form class="fix" id="fix"><label for="fd">Year and month</label><input class="box" id="fd" placeholder="1998-03" value="${esc(S.film[m.id])}"><button class="btn">Use this date</button>${s.mine?'<button class="btn" type="button" id="undo">Undo mine</button>':''}<span id="err" class="soft" role="status"></span></form></details>`}`},
  person(p,A){
-  const head=t=>`<div class="hero"><div class="${p.n==='Ke Huy Quan'?'halo':''}">${img(p.img,'',342)}</div><div><h1>${esc(p.n)}${t}</h1>${p.b?`<p class="sub">Born ${+p.b.slice(8)} ${mon(p.b)}</p>`:''}${links(p,'p')}</div></div>`;
+  const head=t=>`<div class="hero"><div class="${p.n==='Ke Huy Quan'?'halo':''}">${img(p.img,'',342)}</div><div><h1>${esc(p.n)}${t}</h1>${p.b||p.x?`<p class="sub">${[p.b&&`Born ${day(p.b)}`,p.x?`died ${day(p.x)}${p.b?` at ${died(p)}`:''}`:`now ${between(p.b,...today())}`].filter(Boolean).join(', ')}</p>`:''}${links(p,'p')}</div></div>`;
   if(!p.b)return head('')+`<p class="big">TMDB has no birthday for them, so the math refuses to happen.</p>${posters(p.films.slice(0,12))}`;
   const w=work(p),h=at(p,A),end=between(p.b,...(p.x?p.x.split('-').map(Number):today()));
-  const none=end<A?(p.x?`Died at ${end}, before reaching ${A}.`:`Hasn't been ${A} yet. Check back in ${+p.b.slice(0,4)+A}.`):`No movies around ${A}. A gap, a pivot, or a very good nap.`;
+  const none=end<A?(p.x?`Died at ${end}, before reaching ${A}.`:`Hasn't been ${A} yet. Check back in ${+p.b.slice(0,4)+A}.`):`Nothing around ${A}. A gap, a pivot, or a very good nap.`;
   const top=new Set([...w].sort((x,y)=>y.f.v-x.f.v).slice(0,30).concat(h)),list=w.filter(x=>all||top.has(x)||h.some(z=>z.f.id===x.f.id)).sort((x,y)=>x.a-y.a||x.f.d.localeCompare(y.f.d));
-  return head(' at '+A)+(h.length?posters(h.slice(0,12).map(x=>({...x.f,z:x})),f=>`age ${ap(f.z)}, released ${yr(f)}`):`<p class="big">${none}</p>`)+
-  `<h2>Before and after</h2><p class="sub">${all||list.length===w.length?'Every movie role':`Best-known movies, plus everything around ${A}`}</p>${axis(A)}${list.map(x=>`<div class="row ${cls(x.a,A)}">${img(x.f.img,'pos')}<div class="who"><a class="n" href="#m-${x.f.id}">${esc(x.f.t)}</a><p>${yr(x.f)}${x.f.as?', '+esc(x.f.as):''}</p></div>${track(x.a,A)}<div class="num">${ap(x)}</div></div>`).join('')}
-  ${list.length<w.length?`<p><button class="btn" id="more">Show all ${w.length} movies</button></p>`:''}`},
+  return head(' at '+A)+(h.length?posters(h.slice(0,12).map(x=>({...x.f,x})),f=>`age ${ap(f.x)}, ${yrs(f)}`):`<p class="big">${none}</p>`)+
+  `<h2>Before and after</h2><p class="sub">${all||list.length===w.length?'Every role':`Best-known roles, plus everything around ${A}`}</p>${axis(A)}${list.map(x=>`<div class="row ${cls(x,A)}">${img(x.f.img,'pos')}<div class="who"><a class="n" href="#m-${x.f.id}">${esc(x.f.t)}</a><p>${yrs(x.f)}${x.f.as?', '+esc(x.f.as):''}</p></div>${track(x,A)}<div class="num">${ap(x)}</div></div>`).join('')}
+  ${list.length<w.length?`<p><button class="btn" id="more">Show all ${w.length} roles</button></p>`:''}`},
  anyone(d,A){
-  const g=d.list.filter(p=>p.b).map(p=>({p,h:at({...p,films:p.films.filter(f=>f.v>=50)},A)})).filter(x=>x.h.length).sort((x,y)=>Math.abs(x.h[0].a-A)-Math.abs(y.h[0].a-A)||y.h[0].f.v-x.h[0].f.v);
+  const g=d.list.filter(p=>p.b).map(p=>({p,h:at({...p,films:p.films.filter(f=>f.v>=50)},A)})).filter(x=>x.h.length).sort((x,y)=>gap(x.h[0],A)-gap(y.h[0],A)||y.h[0].f.v-x.h[0].f.v);
   return`<h1>Who was ${A} in what</h1><p class="sub">${g.length} of ${d.list.length} actors popular on TMDB right now${d.done?'':', still loading'}</p><div style="margin-top:20px">${g.map(x=>`<div class="row wide same">${img(x.p.img,'pic')}<div class="who"><a class="n" href="#p-${x.p.id}">${esc(x.p.n)}</a><p>${x.h.slice(0,3).map(z=>mv(z.f)).join(', ')}</p></div><div class="num">${ap(x.h[0])}</div></div>`).join('')}</div>`}
 };
 const OOPS={'no-token':'Almost there. Add TMDB_TOKEN in Vercel under Settings, Environment Variables, then redeploy.','bad-token':'TMDB rejected the key. Check TMDB_TOKEN in Vercel for a missing or extra character, then redeploy.','not-found':'TMDB has never heard of that one.'};
 const memo=new Map;
-async function get(q){if(memo.has(q))return memo.get(q);const r=await fetch('/api/tmdb?'+q),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error);memo.set(q,d);return d}
+async function get(q){if(memo.has(q))return memo.get(q);const r=await fetch('/api/tmdb?v=2&'+q),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error);memo.set(q,d);return d}
 
 function draw(){
  const A=myAge();$('age').value=A;$('dob').value=S.dob;
@@ -150,13 +161,13 @@ function draw(){
   if($('undo'))$('undo').onclick=()=>{delete S.film[id];save();draw()}}
 }
 async function route(){
- const me=++turn,h=location.hash.slice(1),m=h.match(/^([mp])-(\d+)$/),k=h==='anyone'?'anyone':m?(m[1]==='m'?'movie':'person'):'home';
+ const me=++turn,h=location.hash.slice(1),m=h.match(/^([mpt])-(\d+)(?:-s(\d+))?$/),k=h==='anyone'?'anyone':m?{m:'movie',t:'tv',p:'person'}[m[1]]:'home';
  view=null;all=false;$('view').innerHTML='<p class="soft" role="status">Checking birth certificates…</p>';scrollTo(0,0);draw();
  try{
   if(k==='anyone'){const d={list:[],done:false};
    for(let i=1;i<=6;i++){const more=await get('op=popular&page='+i);if(me!==turn)return;const ids=new Set(d.list.map(p=>p.id));d.list.push(...more.filter(p=>!ids.has(p.id)));d.done=i===6;view={k,d};draw()}
    return}
-  const d=await get('op='+k+(m?'&id='+m[2]:''));if(me!==turn)return;view={k,d};draw();
+  const d=await get('op='+k+(m?'&id='+m[2]:'')+(m?.[3]?'&season='+m[3]:''));if(me!==turn)return;view={k,d};draw();
  }catch(e){if(me===turn)$('view').innerHTML=`<p class="big">${OOPS[e.message]||'TMDB is not answering. Try again in a minute.'}</p>`}
 }
 const setAge=a=>{if(a>=1&&a<=99){S.age=a;S.dob='';save()}draw()};
@@ -167,7 +178,7 @@ $('range').onclick=e=>{if(e.target.dataset.r){S.r=+e.target.dataset.r;save();dra
 let timer,asked=0;const shut=()=>{clearTimeout(timer);asked++;$('q').value='';$('hits').innerHTML=''};
 $('q').oninput=()=>{clearTimeout(timer);const q=$('q').value.trim(),n=++asked;if(q.length<2){$('hits').innerHTML='';return}
  timer=setTimeout(async()=>{try{const r=await get('op=search&q='+encodeURIComponent(q.toLowerCase()));if(n!==asked)return;
-  $('hits').innerHTML=r.map(x=>`<a href="#${x.k}-${x.id}">${img(x.img,'',92)}<b>${esc(x.t)}</b><span>${x.k==='p'?'Actor':yr(x)}</span></a>`).join('')||'<p>Nothing by that name</p>'}catch{if(n===asked)$('hits').innerHTML='<p>Search is not answering</p>'}},300)};
+  $('hits').innerHTML=r.map(x=>`<a href="#${x.k}-${x.id}">${img(x.img,'',92)}<b>${esc(x.t)}</b><span>${x.k==='p'?'Actor':yrs(x)}</span></a>`).join('')||'<p>Nothing by that name</p>'}catch{if(n===asked)$('hits').innerHTML='<p>Search is not answering</p>'}},300)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('a')?.click();if(e.key==='Escape')shut()};
 $('hits').onclick=()=>setTimeout(shut);
 addEventListener('hashchange',()=>{shut();route()});
