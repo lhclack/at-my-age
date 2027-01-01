@@ -141,7 +141,7 @@ const pages={
   const none=end<A?(p.x?`Died at ${end}, before reaching ${A}.`:`Hasn't been ${A} yet. Check back in ${+p.b.slice(0,4)+A}.`):`Nothing around ${A}. A gap, a pivot, or a very good nap.`;
   const top=new Set([...w].sort((x,y)=>y.f.v-x.f.v).slice(0,30).concat(h)),list=w.filter(x=>all||top.has(x)||h.some(z=>z.f.id===x.f.id)).sort((x,y)=>x.a-y.a||x.f.d.localeCompare(y.f.d));
   return head(' at '+A)+(h.length?posters(h.slice(0,12).map(x=>({...x.f,x})),f=>`age ${ap(f.x)}, ${yrs(f)}`):`<p class="big">${none}</p>`)+
-  `<h2>Before and after</h2><p class="sub">${all||list.length===w.length?'Every role':`Best-known roles, plus everything around ${A}`}</p>${axis(A)}${list.map(x=>`<div class="row ${cls(x,A)}">${img(x.f.img,'pos')}<div class="who"><a class="n" href="#m-${x.f.id}">${esc(x.f.t)}</a><p>${yrs(x.f)}${x.f.as?', '+esc(x.f.as):''}</p></div>${track(x,A)}<div class="num">${ap(x)}</div></div>`).join('')}
+  `<h2>Before and after</h2><p class="sub">${all||list.length===w.length?'Every role':`Best-known roles, plus everything around ${A}`}</p>${axis(A)}${list.map(x=>`<div class="row ${cls(x,A)}">${img(x.f.img,'pos')}<div class="who"><a class="n" href="${to(x.f)}">${esc(x.f.t)}</a><p>${yrs(x.f)}${x.f.as?', '+esc(x.f.as):''}</p></div>${track(x,A)}<div class="num">${ap(x)}</div></div>`).join('')}
   ${list.length<w.length?`<p><button class="btn" id="more">Show all ${w.length} roles</button></p>`:''}`},
  anyone(d,A){
   const g=d.list.filter(p=>p.b).map(p=>({p,h:best({...p,films:p.films.filter(f=>f.v>=50)},A)})).filter(x=>x.h.length).sort((x,y)=>gap(x.h[0],A)-gap(y.h[0],A)||y.h[0].f.v-x.h[0].f.v);
