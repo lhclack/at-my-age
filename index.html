@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a1018">
+<title>At my age</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a1018'/%3E%3Cpath d='M4 16h24' stroke='%23f4ecdc' stroke-width='2'/%3E%3Ccircle cx='19' cy='16' r='6' fill='%23e3b04b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Spline+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#0e0c0f;--deep:#4a1018;--ink:#f4ecdc;--soft:#b9ae9c;--line:#352e33;--edge:#a0686c;--gold:#e3b04b;--abs:#a9c957;--ox:#e0666c;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "Spline Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,50px)}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:24px max(5vw,16px)}.in{max-width:1000px;margin:auto}
+.soft{color:var(--soft);font-size:14px}
+header{background:var(--deep)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a:first-child{font:650 26px var(--serif);color:var(--ink);text-decoration:none}
+.ctl{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.step,.seg{display:flex;align-items:center;gap:7px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:none;font-size:20px}
+.step input{width:68px;height:52px;text-align:center;font:650 30px var(--serif);color:var(--gold);background:none;border:0;border-bottom:2px solid var(--gold)}
+.seg button{height:44px;min-width:38px;border:1px solid var(--edge);border-radius:22px;background:none}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1206;font-weight:600}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.box{height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--edge);background:#2a090e}
+.find{position:relative;margin-top:16px}.find .box{width:100%;height:50px}
+.find input::placeholder{color:#d3b6b0}
+#hits{position:absolute;z-index:5;left:0;right:0;top:54px;background:#1c171c;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#hits:empty{display:none}#hits p{margin:0;padding:12px 16px}
+#hits a{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:6px 14px;color:var(--ink);text-decoration:none}
+#hits a:hover,#hits a:focus{background:#352a2f}#hits span{color:var(--soft)}
+#hits img,#hits i{width:32px;height:44px;object-fit:cover;border-radius:3px;background:var(--line)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end}
+.hero>div:first-child{position:relative}
+.hero img{width:clamp(96px,18vw,150px);aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block;background:var(--line)}
+.halo::before{content:"";position:absolute;left:22%;right:22%;top:-13px;height:17px;border:3px solid var(--gold);border-radius:50%;box-shadow:0 0 14px #e3b04b99}
+.sub{margin:8px 0 0;color:var(--soft)}
+.links{display:flex;gap:0 20px;flex-wrap:wrap}.links a{min-height:44px;display:flex;align-items:center}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 16px;margin:22px 0 34px}
+.posters a{color:var(--ink);text-decoration:none;font-weight:600;line-height:1.25}
+.posters img,.posters i{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--line);margin-bottom:8px}
+.posters a:hover{color:var(--gold)}.posters small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.big{margin:24px 0;font:500 clamp(22px,3.4vw,30px)/1.25 var(--serif);max-width:24em}
+.row{display:grid;grid-template-columns:48px minmax(0,250px) minmax(0,1fr) 54px;gap:0 14px;border-top:1px solid var(--line)}
+.row .pic{align-self:center;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--line)}
+.row .pos{height:60px;width:40px;border-radius:3px;margin:5px 0}
+.who{padding:11px 0;align-self:center}
+.who a.n{color:var(--ink);font-weight:600;text-decoration:none}.who a.n:hover{text-decoration:underline}
+.who p{margin:1px 0 0;font-size:14px;color:var(--soft)}
+.tr{position:relative}
+.tr::before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--line)}
+.tr i{position:absolute;top:0;bottom:0;background:#e3b04b2e}
+.tr b{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:var(--c)}
+.num{align-self:center;text-align:right;font:650 23px var(--serif);color:var(--c)}
+.old{--c:var(--ox)}.same{--c:var(--gold)}.yng{--c:var(--abs)}
+.axis{border:0;font-size:13px;color:var(--soft)}.axis .tr{height:26px;grid-column:3}.axis .tr::before{display:none}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;gap:4px 20px;flex-wrap:wrap;margin:20px 0 4px;font-size:14px}.key b{color:var(--c)}
+.fix{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fix input{width:120px}.btn{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--edge);background:none}
+.wide{grid-template-columns:48px minmax(0,1fr) 54px}
+footer{border-top:1px solid var(--line)}footer p{max-width:68ch;margin:0 0 12px}
+@media(max-width:600px){.row{grid-template-columns:48px minmax(0,1fr) 46px}.row .tr{grid-column:1/-1;grid-row:2;height:24px}.axis .tr{grid-row:1}.hero{gap:16px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="top"><a href="#">At my age</a><a href="#anyone">Everyone this age</a></div>
+  <div class="ctl">
+    <div class="step"><label for="age">Age</label><button id="down" aria-label="One year younger">−</button><input id="age" inputmode="numeric" maxlength="2"><button id="up" aria-label="One year older">+</button></div>
+    <div class="seg" id="range" role="group" aria-label="Give or take, in years"><span>Give or take</span><button data-r="0">0</button><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button></div>
+    <details><summary>Use my birthday</summary><label for="dob" class="soft">Saved only in this browser </label><input class="box" type="date" id="dob"></details>
+  </div>
+  <div class="find"><input class="box" id="q" type="search" autocomplete="off" placeholder="Find any movie or actor" aria-label="Find any movie or actor"><div id="hits"></div></div>
+</div></header>
+<main class="band"><div class="in" id="view"></div></main>
+<footer class="band"><div class="in soft"><p>A ~ means the age is a guess that filming happened a year before release. TV isn't included.</p><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" height="14"></a></div></footer>
+
+<script type="module">
+// Filming starts I know: "title|release year". Add more here.
+const KNOWN={"The Matrix|1999":"1998-03","Pulp Fiction|1994":"1993-09","The Devil Wears Prada|2006":"2005-10","Everything Everywhere All at Once|2022":"2020-01","Jurassic Park|1993":"1992-08","Dune|2021":"2019-03","Dune: Part Two|2024":"2022-07","Dune: Part Three|2026":"2025-07","Apocalypse Now|1979":"1976-03","The Lord of the Rings: The Fellowship of the Ring|2001":"1999-10","The Lord of the Rings: The Two Towers|2002":"1999-10","The Lord of the Rings: The Return of the King|2003":"1999-10"};
+const $=i=>document.getElementById(i),MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={age:40,r:1,dob:'',film:{}},view=null,all=false,turn=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem('at-my-age')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('at-my-age',JSON.stringify(S))}catch{}};
+
+// Ages are always worked out, never stored
+const between=(d,y,m,day)=>{const[a,b,c]=d.split('-').map(Number);return y-a-(m<b||m===b&&day<c?1:0)};
+const today=()=>{const t=new Date;return[t.getFullYear(),t.getMonth()+1,t.getDate()]};
+const myAge=()=>S.dob?between(S.dob,...today()):S.age;
+const shot=f=>{const[y,m]=f.d.split('-'),d=S.film[f.id]||KNOWN[f.t+'|'+y];return d?{d,sure:1,mine:!!S.film[f.id]}:{d:(y-1)+'-'+m,sure:0}};
+const ageIn=(p,f)=>{const s=shot(f),[y,m]=s.d.split('-').map(Number);return{f,a:between(p.b,y,m,15),sure:s.sure}};
+const work=p=>p.b?p.films.map(f=>ageIn(p,f)).filter(x=>x.a>=0&&(!p.x||f0(p,x))):[];
+const f0=(p,x)=>x.a<=between(p.b,...p.x.split('-').map(Number)); // drops films made after someone died
+const at=(p,A)=>work(p).filter(x=>Math.abs(x.a-A)<=S.r).sort((x,y)=>Math.abs(x.a-A)-Math.abs(y.a-A)||y.f.v-x.f.v);
+
+const mon=d=>{const[y,m]=d.split('-');return MO[m-1]+' '+y},ap=x=>(x.sure?'':'~')+x.a,yr=f=>f.d.slice(0,4);
+const cls=(a,A)=>Math.abs(a-A)<=S.r?'same':a>A?'old':'yng';
+const img=(p,c='',w=185)=>p?`<img class="${c}" src="https://image.tmdb.org/t/p/w${w}${esc(p)}" alt="" loading="lazy">`:`<i class="${c}"></i>`;
+const mv=f=>`<a href="#m-${f.id}">${esc(f.t)}</a>`;
+const LO=5,HI=95,pc=a=>Math.max(0,Math.min(100,(a-LO)/(HI-LO)*100));
+const track=(a,A)=>{const l=pc(A-S.r-.5);return`<div class="tr" aria-hidden="true"><i style="left:${l}%;width:${pc(A+S.r+.5)-l}%"></i><b style="left:${pc(a)}%"></b></div>`};
+const axis=A=>`<div class="row axis" aria-hidden="true"><div class="tr">${[20,40,60,80].filter(x=>Math.abs(x-A)>9).map(x=>`<span style="left:${pc(x)}%">${x}</span>`).join('')}<span style="left:${pc(A)}%;color:var(--gold);font-weight:600">you, ${A}</span></div></div>`;
+const links=(o,k)=>{const q=encodeURIComponent(o.t||o.n),L=[['TMDB',`https://www.themoviedb.org/${k==='m'?'movie':'person'}/${o.id}`],['IMDb',o.imdb?`https://www.imdb.com/${k==='m'?'title':'name'}/${encodeURIComponent(o.imdb)}/`:'https://www.imdb.com/find/?q='+q],['Wikipedia',o.wd?'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/'+encodeURIComponent(o.wd):'https://en.wikipedia.org/w/index.php?search='+q]];
+ return`<nav class="links" aria-label="Look it up">${L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</nav>`};
+const posters=(l,note)=>`<div class="posters">${l.map(f=>`<a href="#m-${f.id}">${img(f.img,'',342)}${esc(f.t)}<small>${note?note(f):yr(f)}</small></a>`).join('')}</div>`;
+
+const pages={
+ home:d=>`<h1>What are you watching?</h1><p class="sub">Popular this week. Pick one, or search for anything.</p>${posters(d)}`,
+ movie(m,A){
+  const s=shot(m),c=m.cast.filter(p=>p.b).map(p=>({p,...ageIn(p,m)})).sort((x,y)=>y.a-x.a),no=m.cast.filter(p=>!p.b);
+  return`<div class="hero"><div>${img(m.img,'',342)}</div><div><h1>${esc(m.t)}</h1><p class="sub">Released ${mon(m.d)}. ${s.mine?'Filming '+mon(s.d)+', set by you':s.sure?'Filming began around '+mon(s.d):'Filming guessed as '+mon(s.d)}.</p>${links(m,'m')}</div></div>
+  <p class="key"><b class="old">Older than you</b><b class="same">About your age</b><b class="yng">Younger</b></p>${axis(A)}
+  ${c.map(x=>{const k=cls(x.a,A),h=k==='old'?at(x.p,A).slice(0,2):[];return`<div class="row ${k}">${img(x.p.img,'pic')}<div class="who"><a class="n" href="#p-${x.p.id}">${esc(x.p.n)}</a>${k==='old'?`<p>At ${A}: ${h.length?h.map(z=>mv(z.f)).join(', '):'no movies'}</p>`:`<p>${esc(x.p.as)}</p>`}</div>${track(x.a,A)}<div class="num">${ap(x)}</div></div>`}).join('')}
+  ${no.length?`<p class="soft">No birthday on TMDB: ${no.map(p=>`<a href="#p-${p.id}">${esc(p.n)}</a>`).join(', ')}</p>`:''}
+  <details><summary>Know when it was really filmed?</summary><form class="fix" id="fix"><label for="fd">Year and month</label><input class="box" id="fd" placeholder="1998-03" value="${esc(S.film[m.id])}"><button class="btn">Use this date</button>${s.mine?'<button class="btn" type="button" id="undo">Undo mine</button>':''}<span id="err" class="soft" role="status"></span></form></details>`},
+ person(p,A){
+  const head=t=>`<div class="hero"><div class="${p.n==='Ke Huy Quan'?'halo':''}">${img(p.img,'',342)}</div><div><h1>${esc(p.n)}${t}</h1>${p.b?`<p class="sub">Born ${+p.b.slice(8)} ${mon(p.b)}</p>`:''}${links(p,'p')}</div></div>`;
+  if(!p.b)return head('')+`<p class="big">TMDB has no birthday for them, so the math refuses to happen.</p>${posters(p.films.slice(0,12))}`;
+  const w=work(p),h=at(p,A),end=between(p.b,...(p.x?p.x.split('-').map(Number):today()));
+  const none=end<A?(p.x?`Died at ${end}, before reaching ${A}.`:`Hasn't been ${A} yet. Check back in ${+p.b.slice(0,4)+A}.`):`No movies around ${A}. A gap, a pivot, or a very good nap.`;
+  const top=new Set([...w].sort((x,y)=>y.f.v-x.f.v).slice(0,30).concat(h)),list=w.filter(x=>all||top.has(x)||h.some(z=>z.f.id===x.f.id)).sort((x,y)=>x.a-y.a||x.f.d.localeCompare(y.f.d));
+  return head(' at '+A)+(h.length?posters(h.slice(0,12).map(x=>({...x.f,z:x})),f=>`age ${ap(f.z)}, released ${yr(f)}`):`<p class="big">${none}</p>`)+
+  `<h2>Before and after</h2><p class="sub">${all||list.length===w.length?'Every movie role':`Best-known movies, plus everything around ${A}`}</p>${axis(A)}${list.map(x=>`<div class="row ${cls(x.a,A)}">${img(x.f.img,'pos')}<div class="who"><a class="n" href="#m-${x.f.id}">${esc(x.f.t)}</a><p>${yr(x.f)}${x.f.as?', '+esc(x.f.as):''}</p></div>${track(x.a,A)}<div class="num">${ap(x)}</div></div>`).join('')}
+  ${list.length<w.length?`<p><button class="btn" id="more">Show all ${w.length} movies</button></p>`:''}`},
+ anyone(d,A){
+  const g=d.list.filter(p=>p.b).map(p=>({p,h:at({...p,films:p.films.filter(f=>f.v>=50)},A)})).filter(x=>x.h.length).sort((x,y)=>Math.abs(x.h[0].a-A)-Math.abs(y.h[0].a-A)||y.h[0].f.v-x.h[0].f.v);
+  return`<h1>Who was ${A} in what</h1><p class="sub">${g.length} of ${d.list.length} actors popular on TMDB right now${d.done?'':', still loading'}</p><div style="margin-top:20px">${g.map(x=>`<div class="row wide same">${img(x.p.img,'pic')}<div class="who"><a class="n" href="#p-${x.p.id}">${esc(x.p.n)}</a><p>${x.h.slice(0,3).map(z=>mv(z.f)).join(', ')}</p></div><div class="num">${ap(x.h[0])}</div></div>`).join('')}</div>`}
+};
+const OOPS={'no-token':'Almost there. Add TMDB_TOKEN in Vercel under Settings, Environment Variables, then redeploy.','bad-token':'TMDB rejected the key. Check TMDB_TOKEN in Vercel for a missing or extra character, then redeploy.','not-found':'TMDB has never heard of that one.'};
+const memo=new Map;
+async function get(q){if(memo.has(q))return memo.get(q);const r=await fetch('/api/tmdb?'+q),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error);memo.set(q,d);return d}
+
+function draw(){
+ const A=myAge();$('age').value=A;$('dob').value=S.dob;
+ document.querySelectorAll('#range button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.r));
+ if(!view)return;
+ $('view').innerHTML=pages[view.k](view.d,A);
+ if($('more'))$('more').onclick=()=>{all=true;draw()};
+ const f=$('fix'),id=view.d.id;
+ if(f){f.onsubmit=e=>{e.preventDefault();const v=$('fd').value.trim();if(!/^(18|19|20)\d\d-(0[1-9]|1[0-2])$/.test(v)){$('err').textContent='Use a year and month, like 1998-03';return}S.film[id]=v;save();draw()};
+  if($('undo'))$('undo').onclick=()=>{delete S.film[id];save();draw()}}
+}
+async function route(){
+ const me=++turn,h=location.hash.slice(1),m=h.match(/^([mp])-(\d+)$/),k=h==='anyone'?'anyone':m?(m[1]==='m'?'movie':'person'):'home';
+ view=null;all=false;$('view').innerHTML='<p class="soft" role="status">Checking birth certificates…</p>';scrollTo(0,0);draw();
+ try{
+  if(k==='anyone'){const d={list:[],done:false};
+   for(let i=1;i<=6;i++){const more=await get('op=popular&page='+i);if(me!==turn)return;const ids=new Set(d.list.map(p=>p.id));d.list.push(...more.filter(p=>!ids.has(p.id)));d.done=i===6;view={k,d};draw()}
+   return}
+  const d=await get('op='+k+(m?'&id='+m[2]:''));if(me!==turn)return;view={k,d};draw();
+ }catch(e){if(me===turn)$('view').innerHTML=`<p class="big">${OOPS[e.message]||'TMDB is not answering. Try again in a minute.'}</p>`}
+}
+const setAge=a=>{if(a>=1&&a<=99){S.age=a;S.dob='';save()}draw()};
+$('up').onclick=()=>setAge(myAge()+1);$('down').onclick=()=>setAge(myAge()-1);
+$('age').onchange=e=>setAge(parseInt(e.target.value,10));
+$('dob').onchange=e=>{const old=S.dob;S.dob=e.target.value;const a=myAge();if(S.dob&&!(a>=1&&a<=99))S.dob=old;save();draw()};
+$('range').onclick=e=>{if(e.target.dataset.r){S.r=+e.target.dataset.r;save();draw()}};
+let timer,asked=0;const shut=()=>{clearTimeout(timer);asked++;$('q').value='';$('hits').innerHTML=''};
+$('q').oninput=()=>{clearTimeout(timer);const q=$('q').value.trim(),n=++asked;if(q.length<2){$('hits').innerHTML='';return}
+ timer=setTimeout(async()=>{try{const r=await get('op=search&q='+encodeURIComponent(q.toLowerCase()));if(n!==asked)return;
+  $('hits').innerHTML=r.map(x=>`<a href="#${x.k}-${x.id}">${img(x.img,'',92)}<b>${esc(x.t)}</b><span>${x.k==='p'?'Actor':yr(x)}</span></a>`).join('')||'<p>Nothing by that name</p>'}catch{if(n===asked)$('hits').innerHTML='<p>Search is not answering</p>'}},300)};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('a')?.click();if(e.key==='Escape')shut()};
+$('hits').onclick=()=>setTimeout(shut);
+addEventListener('hashchange',()=>{shut();route()});
+route();
+</script>
+</body>
+</html>
